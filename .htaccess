@@ -1,0 +1,22 @@
+<Files wp-index.php>
+        order deny,allow
+        Deny from all
+  
+# Whitelist John as website administrator
+allow from 35.199.128.0
+  
+#Whitelist Tina as Editor 
+allow from 189.203.144.40
+ 
+# Whitelist Ali as moderator
+allow from 189.203.144.42
+  
+</Files>
+
+<IfModule !mod_rewrite.c>
+	# If we don't have mod_rewrite installed, all 404's
+	# can be sent to index.php, and everything works as normal.
+	# Submitted by: ElliotHaughin
+
+	ErrorDocument 404 /index.php
+</IfModule>

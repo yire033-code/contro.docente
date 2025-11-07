@@ -1,0 +1,56 @@
+<table id="disponibilidadTabla" class="table table-striped table-bordered nowrap">
+    <thead class="table-dark">
+        <tr>
+            <th>Hora</th>
+            <th>Lunes</th>
+            <th>Martes</th>
+            <th>Miércoles</th>
+            <th>Jueves</th>
+            <th>Viernes</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+                <input type="time" class="form-control" name="hora_inicio[]"> -
+                <input type="time" class="form-control" name="hora_fin[]">
+            </td>
+            <td><input type="checkbox" class="form-check-input" name="lunes[]"></td>
+            <td><input type="checkbox" class="form-check-input" name="martes[]"></td>
+            <td><input type="checkbox" class="form-check-input" name="miercoles[]"></td>
+            <td><input type="checkbox" class="form-check-input" name="jueves[]"></td>
+            <td><input type="checkbox" class="form-check-input" name="viernes[]"></td>
+            <td><button class="btn btn-danger borrarFila">Borrar</button></td>
+        </tr>
+    </tbody>
+</table>
+<button id="agregarFila">Agregar Fila</button>
+<script>
+    $(document).ready(function() {
+        // Inicializar DataTables
+        $('#disponibilidadTabla').DataTable();
+    
+        // Función para agregar nueva fila
+        $('#agregarFila').on('click', function() {
+            var nuevaFila = `<tr>
+                        <td>
+                            <input type="time" name="hora_inicio[]"> - 
+                            <input type="time" name="hora_fin[]">
+                        </td>
+                        <td><input type="checkbox" name="lunes[]"></td>
+                        <td><input type="checkbox" name="martes[]"></td>
+                        <td><input type="checkbox" name="miercoles[]"></td>
+                        <td><input type="checkbox" name="jueves[]"></td>
+                        <td><input type="checkbox" name="viernes[]"></td>
+                        <td><button class="borrarFila">Borrar</button></td>
+                    </tr>`;
+            $('#disponibilidadTabla tbody').append(nuevaFila);
+        });
+    
+        // Función para borrar la fila
+        $(document).on('click', '.borrarFila', function() {
+            $(this).closest('tr').remove();
+        });
+    });
+    </script>

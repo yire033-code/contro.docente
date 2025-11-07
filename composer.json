@@ -1,0 +1,14 @@
+{
+    "name": "localhost/control-docente",
+    "description": "Sistema de control docente con generación de PDFs usando TCPDF",
+    "require": {
+      "tecnickcom/tcpdf": "^6.6",
+        "dompdf/dompdf": "^3.1",
+        "phpoffice/phpspreadsheet": "^4.3"
+    },
+    "autoload": {
+      "psr-4": {
+        "ControlDocente\\": "src/"
+      }
+    }
+  }

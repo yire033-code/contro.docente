@@ -1,0 +1,15 @@
+# Ignorar todos los archivos grandes
+*.rar
+*.zip
+*.mp4
+
+# Ignorar carpetas de videos y archivos pesados
+/admin/files/curriculum1/PDF/
+/admin/lib/tcpdf_6_3_2.zip
+/admin/public/media/
+/admin/files/
+vistas/
+# Ignorar archivos de configuración local
+/nbproject/
+/vendor/
+backup/
